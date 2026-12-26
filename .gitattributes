@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.uimg binary
+*.lz4 binary
+*.bin binary
+*.CSV binary
+*.S text eol=lf linguist-language=Assembly
+*.ld text eol=lf
+*.toml text eol=lf
+src/modules.json linguist-generated=true
+src/patches.json linguist-generated=true
