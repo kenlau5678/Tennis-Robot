@@ -1,0 +1,47 @@
+.option nopic
+.option norelax
+.option rvc
+.section .space,"ax"
+.globl next
+next:
+ .set single,next+0xe8e
+ .set cont,next+0x74
+ .set pick,next+0x672
+ .set recheck,next+0x83c
+ lbu a2,0x736(sp)
+ lui a3,1
+ add a3,a3,sp
+ flw fs1,-0x698(a3)
+ flw fs4,-0x688(a3)
+ lw s4,-0x684(a3)
+ sd a0,0x148(sp)
+ sd a0,-0x5f0(a3)
+ sd a1,0x140(sp)
+ sw a1,-0x5e8(a3)
+ beqz a2,single
+ ld s6,-0x748(a3)
+ lw s10,-0x740(a3)
+ sd s6,-0x670(a3)
+ sw s10,-0x668(a3)
+ addi a0,a3,-0x5d0
+ addi a1,a3,-0x5f0
+ addi a2,a3,-0x670
+ jal ra,diff
+ c.j cont
+.globl obstructed
+obstructed:
+ lui a3,1
+ add a3,a3,sp
+ lw a2,-0x610(a3)
+ lui a4,0x3f000
+ bltu a2,a4,pick
+ lui a4,0x3f800
+ bltu a4,a2,pick
+ fmul.s ft0,fs7,fs8
+ fmv.x.w a2,ft0
+ lui a4,0x46b40
+ bgeu a2,a4,pick
+ sw zero,-0x768(a3)
+ j recheck
+.section .hook,"ax"
+ j obstructed

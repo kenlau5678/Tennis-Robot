@@ -1,0 +1,31 @@
+.option nopic
+.option norelax
+.option rvc
+.section .gate,"ax"
+.globl next
+next:
+ .set resume,next+0x72
+ lhu a0,0x388(s0)
+ li a1,0x101
+ bne a0,a1,resume
+ lw a0,0x358(s0)
+ li a1,1
+ bne a0,a1,resume
+ lw a0,0x378(s0)
+ bne a0,a1,resume
+ lw a0,0x37c(s0)
+ bne a0,a1,resume
+ ld a0,0x38(sp)
+ li a1,90
+ bne a0,a1,resume
+ fmv.x.w a0,fs0
+ lui a1,0x3eac0
+ bltu a0,a1,resume
+ li a1,0x3eb33333
+ bgeu a0,a1,resume
+ flw ft0,0x35c(s0)
+ fle.s a0,fs0,ft0
+ beqz a0,resume
+ li a0,62
+ sd a0,0x38(sp)
+ j resume

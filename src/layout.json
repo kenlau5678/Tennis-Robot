@@ -1,0 +1,9 @@
+{
+  "config_start": 4114890,
+  "config_end": 4120019,
+  "digest_offset": 332,
+  "firmware_sha256": "b271d4e2ae781c9e45266ca0e323ca3a5cfee06de6acf7536a6493b5bb4d413f",
+  "kernel_sha256": "653143c61959f728f4ba90a1aca967ff3ccdb21006dd39945ee98da07fdaf1b5",
+  "template_sha256": "b1abea9e6e7062e71605eb0e9b5275e52c6603ab9265cf1da5b6f4b862b2f41f",
+  "base_sha256": "05554bdb7bf2033a16014f0ae69d96ade0dcb7dd116d2c80058fd46cbd080c0e"
+}

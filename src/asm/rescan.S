@@ -1,0 +1,51 @@
+.option nopic
+.option norelax
+.option rvc
+.section .hook,"ax"
+.globl hook
+hook:
+ j retry
+.section .reset,"ax"
+ sb zero,16(a1)
+.section .text,"ax"
+.globl retry
+retry:
+ addi a0,a0,-1
+ bnez a0,deny
+ lw a0,0x358(s0)
+ addi a0,a0,-1
+ bnez a0,deny
+ lla a1,history
+ lbu a0,64(a1)
+ bnez a0,deny
+ lbu a0,3(a1)
+ addi a0,a0,-1
+ bnez a0,deny
+ ld a2,24(a1)
+ ld a3,0x2f0(sp)
+ bne a2,a3,deny
+ lw a2,20(a1)
+ lw a3,0x2f8(sp)
+ bne a2,a3,deny
+ ld a2,32(a1)
+ bne a2,s8,deny
+ lw a0,0x29c(sp)
+ addiw a0,a0,-12
+ sltiu a0,a0,19
+ beqz a0,deny
+ fmv.x.w a2,fs0
+ li a3,0x3ea66666
+ subw a2,a2,a3
+ li a3,0x11eb86
+ bgeu a2,a3,deny
+ lbu a0,0x385(s0)
+ bnez a0,deny
+ fence rw,rw
+ lbu a0,-240(a1)
+ fence r,rw
+ bnez a0,deny
+ li a0,1
+ sb a0,64(a1)
+ j accept
+deny:
+ j abort

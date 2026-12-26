@@ -1,0 +1,61 @@
+.option nopic
+.option norelax
+.option rvc
+.section .setup,"ax"
+.globl next
+next:
+ lui a1,1
+ add a1,a1,sp
+ lw a0,-0x5fc(a1)
+ lw a2,-0x604(a1)
+ lw a3,-0x600(a1)
+ lw a4,-0x5f8(a1)
+ fcvt.s.w fa5,a2
+ c.add a0,a2
+ c.add a4,a3
+ fcvt.s.w fa4,a0
+ fcvt.s.w fa3,a3
+ fcvt.s.w fa2,a4
+ li a2,28
+ mul a2,a2,s3
+ c.add a2,s6
+ mv a0,s6
+ li s3,0
+ j entry
+.globl margin
+margin:
+ ld a1,0x2d8(sp)
+ bnez a1,resume
+ flw ft0,20(a0)
+ li a1,0x3f59999a
+ fmv.w.x ft1,a1
+ fle.s a1,ft1,ft0
+ beqz a1,resume
+ fadd.s ft0,fa2,fa3
+ fmul.s ft0,ft0,fs3
+ flt.s a1,ft0,fa0
+ beqz a1,resume
+ flw ft0,8(a0)
+ flw ft1,12(a0)
+ fmul.s ft2,ft0,ft1
+ fmv.x.w a1,ft2
+ lui a3,0x46b40
+ bltu a1,a3,resume
+ fmax.s ft2,ft0,ft1
+ fmin.s ft0,ft0,ft1
+ lui a1,0x3f400
+ fmv.w.x ft3,a1
+ fmul.s ft2,ft2,ft3
+ fle.s a1,ft2,ft0
+ beqz a1,resume
+ fmul.s fa1,fa1,fs3
+resume:
+ fmax.s fa1,fa1,fs2
+ j normal
+.section .entry,"ax"
+.globl entry
+entry:
+ flw fa1,8(a0)
+ fmul.s fa1,fa1,fs9
+ flw fa0,4(a0)
+ j margin

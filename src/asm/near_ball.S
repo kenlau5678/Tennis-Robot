@@ -1,0 +1,32 @@
+.option nopic
+.option norelax
+.option rvc
+.section .near,"ax"
+.globl next
+next:
+ .set original,next+0xea
+ auipc a1,7
+ lbu a1,0x124(a1)
+ bnez a1,original
+ flw fa5,20(s4)
+ li a1,0x3f4ccccd
+ fmv.w.x fa4,a1
+ fle.s a1,fa4,fa5
+ beqz a1,original
+ fmv.x.w a1,fs3
+ lui a2,0x43910
+ li a3,0x3eb0a3d7
+ bge a1,a2,check
+ lui a2,0x438e0
+ blt a1,a2,original
+ lui a3,0x3eb5c
+check:
+ fmv.x.w a1,fs0
+ blt a1,a3,original
+ fadd.s fa5,fs4,fs4
+ fadd.s fa5,fa5,fs2
+ fmv.x.w a1,fa5
+ lui a2,0x44338
+ blt a1,a2,oldedge
+ lui a2,0x44348
+ blt a2,a1,original
